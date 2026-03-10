@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ProInsta</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#fafafa;
+}
+
+/* login */
+
+#login{
+text-align:center;
+margin-top:100px;
+}
+
+input{
+padding:10px;
+margin:5px;
+}
+
+button{
+padding:10px;
+background:#0095f6;
+color:white;
+border:none;
+}
+
+/* topbar */
+
+.topbar{
+background:white;
+padding:10px;
+text-align:center;
+border-bottom:1px solid gray;
+position:sticky;
+top:0;
+}
+
+/* post */
+
+.post{
+background:white;
+margin:10px;
+border:1px solid #ddd;
+}
+
+.post img{
+width:100%;
+}
+
+.menu{
+position:fixed;
+bottom:0;
+width:100%;
+background:white;
+display:flex;
+justify-content:space-around;
+border-top:1px solid gray;
+padding:10px;
+}
+
+.dark{
+background:#111;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- LOGIN -->
+
+<div id="login">
+
+<h2>ProInsta Login</h2>
+
+<input placeholder="username">
+<br>
+<input placeholder="password">
+<br>
+
+<button onclick="start()">Login</button>
+
+</div>
+
+
+
+<!-- APP -->
+
+<div id="app" style="display:none">
+
+<div class="topbar">
+
+ProInsta
+
+<button onclick="darkmode()">🌙</button>
+
+</div>
+
+
+<div id="feed">
+
+
+<div class="post">
+
+<p>user1</p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg">
+
+<button onclick="like(this)">Like</button>
+
+<p>0 likes</p>
+
+</div>
+
+
+<div class="post">
+
+<p>user2</p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png">
+
+<button onclick="like(this)">Like</button>
+
+<p>0 likes</p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="menu">
+
+<div onclick="home()">Home</div>
+<div onclick="upload()">Upload</div>
+<div onclick="profile()">Profile</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function start(){
+
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+
+}
+
+function like(btn){
+
+let p = btn.nextElementSibling;
+
+let num = parseInt(p.innerHTML);
+
+num++;
+
+p.innerHTML = num + " likes";
+
+}
+
+function home(){
+
+alert("Home");
+
+}
+
+function upload(){
+
+alert("Upload feature coming");
+
+}
+
+function profile(){
+
+alert("Followers: 120");
+
+}
+
+function darkmode(){
+
+document.body.classList.toggle("dark");
+
+}
+
+</script>
+
+</body>
+</html>
